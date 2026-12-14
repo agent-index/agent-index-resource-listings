@@ -18,7 +18,7 @@ The public directory index for the agent-index ecosystem. Contains the registrie
 
 **Infrastructure:** `check-updates` reads `infrastructure-directory.json` to determine the latest available versions of `agent-index-core` and `agent-index-marketplace`. Unlike marketplace collections, infrastructure pieces are not optional — every install has them — so they're listed separately to keep the marketplace directory's semantic clean (its consumers iterate "what can I install?" and shouldn't see infrastructure as installable). When a new core or marketplace release ships, this file MUST be updated; otherwise admins running `check-updates` won't see that an infrastructure update is available. The `private: true` flag (set on agent-index-core) signals that the public zip_url may not be reachable for fetching — admins manage core installs separately, but the version field is still the canonical "latest available" reference.
 
-**Caching:** Orgs cache the marketplace directory on the remote filesystem at `/shared/marketplace-cache/` for offline access. The cache is refreshed based on `marketplace_cache_ttl_hours` in `agent-index.json`.
+**Caching:** Orgs read the marketplace directory from the admin's local catalog clones (marketplace 2.20.0+); the old `/shared/marketplace-cache/` folder is decommissioned and nothing reads it.
 
 ## Adding a New Entry
 
